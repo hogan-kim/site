@@ -1,6 +1,6 @@
 <title>Hogan Kim</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: profile card on the left (sticky on desktop), pill tabs and panels on the right. Fairway-tinted ground, Masters gold accent. */
 :root{
@@ -167,17 +167,62 @@ ol.rank-list li{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(
 ol.rank-list li span{width:1.4em;color:var(--soft);font-variant-numeric:tabular-nums}
 .edit{color:var(--gold);font-size:12px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---- hero (receipt) ---- */
+.hero-root{background:var(--bg);color:var(--fg);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.hero{max-width:1240px;margin:0 auto;min-height:calc(100vh - 24px);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:32px;padding-block:24px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:0;padding-block:40px 16px}}
+.hero .eyebrow{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.hero h1{font-size:clamp(30px,4.2vw,52px);line-height:1.12;letter-spacing:-.02em;margin:0;font-weight:700;text-wrap:balance;max-width:16ch}
+.hero h1 .t{color:var(--green);white-space:pre-wrap}
+.caret{display:inline-block;width:3px;height:.95em;background:var(--green);vertical-align:-.1em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .links{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.hero .links a{text-decoration:none;font-weight:600;font-size:15px;padding:11px 18px;border-radius:999px;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+.hero .links a.p{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.hero .sub{margin-top:18px;font-size:15px;color:var(--muted);max-width:46ch;line-height:1.55}
+.stage{display:flex;justify-content:center;align-items:center;min-height:420px}
+.obj{display:none}.obj.on{display:block}
+.scrollhint{text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-bottom:18px}
+/* 3 receipt */
+.receipt{width:320px;background:var(--card);box-sizing:border-box;color:#1b2330;font-family:"JetBrains Mono",monospace;font-size:13px;padding:26px 22px 30px;box-shadow:0 30px 60px -24px rgba(0,0,0,.35);position:relative;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),97% 100%,94% calc(100% - 8px),91% 100%,88% calc(100% - 8px),85% 100%,82% calc(100% - 8px),79% 100%,76% calc(100% - 8px),73% 100%,70% calc(100% - 8px),67% 100%,64% calc(100% - 8px),61% 100%,58% calc(100% - 8px),55% 100%,52% calc(100% - 8px),49% 100%,46% calc(100% - 8px),43% 100%,40% calc(100% - 8px),37% 100%,34% calc(100% - 8px),31% 100%,28% calc(100% - 8px),25% 100%,22% calc(100% - 8px),19% 100%,16% calc(100% - 8px),13% 100%,10% calc(100% - 8px),7% 100%,4% calc(100% - 8px),1% 100%,0 calc(100% - 8px))}
+.receipt .c{text-align:center}.receipt .h{font-weight:600;font-size:14px}
+.receipt hr{border:0;border-top:1px dashed #9aa6b4;margin:10px 0}
+.receipt .row{display:flex;justify-content:space-between;gap:10px;opacity:0;transform:translateY(4px)}
+.receipt .row.in{animation:pop .35s forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.receipt .tot{font-weight:600;font-size:14px}
+.printer{position:relative;width:360px;max-width:100%;display:flex;flex-direction:column;align-items:center}
+.slot{width:100%;height:18px;border-radius:9px;background:var(--fg);box-shadow:0 6px 14px -6px rgba(0,0,0,.5);position:relative;z-index:2}
+.receipt{margin-top:-6px;min-height:120px;transform-origin:50% 0;transition:opacity .35s,transform .5s}
+.receipt.tear{opacity:0;transform:translateY(40px) rotate(2deg)}
+.receipt .c.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6b7a8a}
+.receipt .c.h{font-size:15px}
 </style>
 
-<div class="shell">
+<div class="hero-root">
+<section class="hero">
+  <div>
+    <div class="eyebrow">Hogan Kim, UC Berkeley '27</div>
+    <h1>I turn <span class="t" id="a">complex pricing</span><span class="caret"></span><br>into <span class="t" id="b">something people understand.</span></h1>
+    <p class="sub">Econ and data science at Berkeley. Built pricing and billing for an AI startup, run the biggest student clothing brand on campus, and keep a 4 handicap.</p>
+    <div class="links"><a class="p" href="mailto:hogankim42@gmail.com">Email</a><a href="https://www.linkedin.com/in/hogankim/">LinkedIn</a><a href="#projects">See the work ↓</a></div>
+  </div>
+  <div class="stage">
+<div class="printer">
+      <div class="slot"></div>
+      <div class="receipt" id="rc"></div>
+    </div>
+  </div>
+</section>
+<div class="scrollhint">Projects, Experience, Fun ↓</div>
+</div>
+<div class="shell" id="projects">
 <div class="frame">
 
 <aside class="side">
   <div class="side-inner">
     <img class="avatar" src="images/headshot.jpg" alt="Hogan Kim" width="148" height="148">
-    <div class="name">Hogan Kim</div>
-    <div class="role">Strategy &amp; Finance</div>
-    <div class="welcome">Welcome to my home course.</div>
 
     <div class="box">
       <div class="box-row">
@@ -192,11 +237,6 @@ ol.rank-list li span{width:1.4em;color:var(--soft);font-variant-numeric:tabular-
       </div>
     </div>
 
-    <div class="contact">
-      <a class="primary" id="email-btn" href="mailto:hogankim42@gmail.com">Email</a>
-      <a href="https://www.linkedin.com/in/hogankim/">LinkedIn</a>
-    </div>
-    <div class="email-text" id="email-text">hogankim42@gmail.com</div>
   </div>
 </aside>
 
@@ -222,11 +262,11 @@ ol.rank-list li span{width:1.4em;color:var(--soft);font-variant-numeric:tabular-
         </div>
       </article>
       <article class="proj">
-        <div class="shot radar"><b>job radar · 100+ companies · daily</b>+ Mercor — $120K<br>+ Evergreen — $165K<br>+ Deloitte — $100K<br>+ JPMorgan — $100K<br>= 150+ roles sourced · v7</div>
+        <div class="shot radar"><b>job radar, 100+ companies, daily</b>+ Mercor — $120K<br>+ Evergreen — $165K<br>+ Deloitte — $100K<br>+ JPMorgan — $100K<br>= 150+ roles sourced, v7</div>
         <div class="body">
           <div class="kind">Automation</div>
           <h3>Job Radar</h3>
-          <div class="meta">Aug 2026 · Google Apps Script</div>
+          <div class="meta">Aug 2026, Google Apps Script</div>
           <p>Google Apps Script pipeline that polls Greenhouse, Lever, Ashby, and Workday for 100+ companies daily and logs new 2027 roles to a single tracker. Replaced manual checks of every careers page.</p>
           <div class="chips"><span>150+ roles</span><span>4 job boards</span><span>38% applied within 48 hrs</span></div>
         </div>
@@ -250,7 +290,7 @@ ol.rank-list li span{width:1.4em;color:var(--soft);font-variant-numeric:tabular-
       <li class="xp-item">
         <div class="xp-side"><div class="logo">SV</div></div>
         <div class="xp-body">
-          <div class="xp-head"><div><div class="t">Financial Planning &amp; Ops Intern</div><h3>SVHai</h3><div class="sub">ai voice platform for telecom · long beach</div></div><div class="when">May 2026 – Aug 2026</div></div>
+          <div class="xp-head"><div><div class="t">Financial Planning &amp; Ops Intern</div><h3>SVHai</h3><div class="sub">AI voice platform for telecom, Long Beach</div></div><div class="when">May 2026 – Aug 2026</div></div>
           <ul>
             <li>Owned pricing and billing architecture for a 0-to-1 AI voice product: defined four tiers plus metered usage, audited supplier costs against live vendor pricing, caught a 41% overstated cost assumption, and rebuilt unit economics.</li>
             <li>Built the company's first financial model: a nine-scenario, three-year forecast of revenue, cost, opex, and headcount with P&amp;L and cash flow outputs, sizing the $230K to $6.1M raise.</li>
@@ -274,7 +314,7 @@ ol.rank-list li span{width:1.4em;color:var(--soft);font-variant-numeric:tabular-
       <li class="xp-item">
         <div class="xp-side"><div class="logo">BD</div></div>
         <div class="xp-body">
-          <div class="xp-head"><div><div class="t">Business Analyst Intern</div><h3>Boring Deco</h3><div class="sub">cpg startup · brea</div></div><div class="when">May 2025 – Aug 2025</div></div>
+          <div class="xp-head"><div><div class="t">Business Analyst Intern</div><h3>Boring Deco</h3><div class="sub">CPG startup, Brea</div></div><div class="when">May 2025 – Aug 2025</div></div>
           <ul>
             <li>Landed a 40-store Sprouts placement and a new retail revenue stream by turning Power BI sales trend analysis into the go-to-market pitch that opened the channel cold.</li>
             <li>Consolidated Sprouts sales data into a single Power BI matrix leadership decides from, eliminating 260 hours/year of manual CEO entry.</li>
@@ -314,10 +354,10 @@ ol.rank-list li span{width:1.4em;color:var(--soft);font-variant-numeric:tabular-
     </div></div>
     <div class="frow"><div class="flab"><h3>Food</h3><span>Beli</span></div><div>
       <div class="beli"><span><b>#26,000</b> worldwide</span><span><b>550</b> restaurants ranked</span></div>
-      <div class="eats">Top 5 Eats of 2026</div><div class="tags"><span>1 · House of Prime Rib, SF</span><span>2 · Mo Ran Gak, Orange County</span><span>3 · Arsicault Bakery, SF</span><span>4 · Oiji Mi, NY</span><span>5 · Anita La Mamma del Gelato, NY</span></div>
+      <div class="eats">Top 5 Eats of 2026</div><div class="tags"><span>1. House of Prime Rib, SF</span><span>2. Mo Ran Gak, Orange County</span><span>3. Arsicault Bakery, SF</span><span>4. Oiji Mi, NY</span><span>5. Anita La Mamma del Gelato, NY</span></div>
     </div></div>
     <div class="frow"><div class="flab"><h3>Fantasy</h3></div><div>
-      <p><b>Record: 8-4 · 3rd of 10</b></p>
+      <p><b>Record: 8-4, 3rd of 10</b></p>
       <div class="lineup"><span>QB Caleb Williams</span><span>RB Jahmyr Gibbs</span><span>RB Rhamondre Stevenson</span><span>WR Drake London</span><span>WR Zay Flowers</span><span>TE Trey McBride</span><span>FLEX Rome Odunze</span><span>K Tyler Bass</span><span>DEF Seahawks</span></div>
     </div></div>
     <div class="frow"><div class="flab"><h3>Travel</h3></div><div>
@@ -353,7 +393,7 @@ ol.rank-list li span{width:1.4em;color:var(--soft);font-variant-numeric:tabular-
     t.setAttribute('aria-selected','true');document.getElementById(t.getAttribute('aria-controls')).hidden=false;
   });});
   var eb=document.getElementById('email-btn'),et=document.getElementById('email-text');
-  eb.addEventListener('click',function(){try{navigator.clipboard.writeText('hogankim42@gmail.com').then(function(){et.textContent='copied hogankim42@gmail.com';setTimeout(function(){et.textContent='hogankim42@gmail.com';},2500);}).catch(function(){});}catch(e){}});
+  if(eb)eb.addEventListener('click',function(){try{navigator.clipboard.writeText('hogankim42@gmail.com').then(function(){et.textContent='copied hogankim42@gmail.com';setTimeout(function(){et.textContent='hogankim42@gmail.com';},2500);}).catch(function(){});}catch(e){}});
   // toggle
   var sw=document.getElementById('sw'),game=document.getElementById('game');
   sw.addEventListener('click',function(){var on=sw.getAttribute('aria-checked')!=='true';sw.setAttribute('aria-checked',on);game.hidden=!on;if(on)size();});
@@ -409,5 +449,36 @@ ol.rank-list li span{width:1.4em;color:var(--soft);font-variant-numeric:tabular-
   cv.addEventListener('pointerdown',start);cv.addEventListener('pointermove',function(e){if(charging||!rolling)setAim(e);});window.addEventListener('pointerup',release);window.addEventListener('pointercancel',release);
   cv.addEventListener('keydown',function(e){if(e.code==='Space'&&!charging)start(e);if(e.code==='ArrowLeft'){aim-=0.04;draw();}if(e.code==='ArrowRight'){aim+=0.04;draw();}});cv.addEventListener('keyup',function(e){if(e.code==='Space')release();});
   window.addEventListener('resize',size);size();stats();
+})();
+</script>
+<script>
+(function(){
+  var pairs=[['complex pricing','something people understand.'],['three billing systems','one source of truth.'],['a $200 club budget','13 product drops.'],['a pile of sales data','a 40-store placement.'],['new products','something people want.']];
+  var A=document.getElementById('a'),B=document.getElementById('b'),i=0;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function type(el,text,done){var n=0;(function s(){el.textContent=text.slice(0,n);if(n<text.length){n++;setTimeout(s,38+Math.random()*40);}else done();})();}
+  function erase(el,done){(function s(){var t=el.textContent;if(t.length){el.textContent=t.slice(0,-1);setTimeout(s,22);}else done();})();}
+  function cycle(){if(reduce){i=(i+1)%pairs.length;A.textContent=pairs[i][0];B.textContent=pairs[i][1];setTimeout(cycle,3200);return;}
+    setTimeout(function(){erase(B,function(){erase(A,function(){i=(i+1)%pairs.length;type(A,pairs[i][0],function(){setTimeout(function(){type(B,pairs[i][1],cycle);},180);});});});},2600);}
+  cycle();
+  // receipts that print one line at a time, pause, tear off, and print the next
+  var receipts=[
+    {title:'WORK',sub:'Strategy and Finance',rows:[['AI voice product priced from zero','SVHai'],['Cost assumption caught','41%'],['Funding model built','$6.1M'],['Sprouts stores opened','40'],['Gross margin, HK Clones','75%']]},
+    {title:'SPERO',sub:'President, UC Berkeley',rows:[['Inherited treasury','$200'],['Product drops shipped','13'],['Team across 5 functions','14'],['Outside capital','$0']]},
+    {title:'OFF THE CLOCK',sub:'Golf, food, football',rows:[['Golf handicap','4'],['Best round','E'],['California amateur ranking','Top 1%'],['Beli worldwide ranking','#26,000']]}
+  ];
+  var rc=document.getElementById('rc'),ri=0;
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+  function printReceipt(r,done){
+    rc.classList.remove('tear');
+    var html='<div class="c h">HOGAN KIM</div><div class="c k">'+esc(r.title)+'</div><div class="c">'+esc(r.sub)+'</div><hr>';
+    r.rows.forEach(function(x){html+='<div class="row"><span>'+esc(x[0])+'</span><span>'+esc(x[1])+'</span></div>';});
+    html+='<hr><div class="c">hogankim42@gmail.com</div><div class="c">hogankim.com</div>';
+    rc.innerHTML=html;
+    var rows=rc.querySelectorAll('.row'),n=0;
+    (function step(){if(n<rows.length){rows[n].classList.add('in');n++;setTimeout(step,reduce?0:520);}else done();})();
+  }
+  function loop(){printReceipt(receipts[ri],function(){setTimeout(function(){rc.classList.add('tear');setTimeout(function(){ri=(ri+1)%receipts.length;loop();},550);},reduce?6000:4200);});}
+  loop();
 })();
 </script>
